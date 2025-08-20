@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="download.png" />
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <h1>Bus Ticket System</h1>
+     
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="register.html">Register</a>
+        <a href="wallet.html">Wallet</a>
+        <a href="book.html">Book Ticket</a>
+        <a href="admin.html">Admin Panel</a>
+        <a href="dashboard.html">My Dashboard</a>
+      </div>
+      <span class="menu-toggle" id="menu-toggle">☰</span>
+    </nav>
+  
+  <div class="container">
+    <h2>Register User</h2>
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="email" id="email" placeholder="Email">
+    <input type="text" id="address" placeholder="Address">
+    <button onclick="register()">Register</button>
+    <div id="message" style="margin-top:20px; font-weight:bold;"></div>
+  </div>
+
+  <script>
+    async function register() {
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const cardUID = document.getElementById('address').value;
+
+      const res = await fetch('http://192.168.137.63:3000/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, address })
+      });
+
+      const data = await res.json();
+      alert(data.message || data.error);
+    }
+    const msgDiv = document.getElementById("message");
+        if (res.ok) {
+          msgDiv.style.color = "green";
+          msgDiv.innerHTML = data.message;
+        } else {
+          msgDiv.style.color = "red";
+          msgDiv.innerHTML = data.message || "Registration failed.";
+        }
+
+    document.addEventListener('DOMContentLoaded', () => {
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    if (menuToggle && navLinks) {
+      // --- This part handles the hamburger click ---
+      menuToggle.addEventListener('click', () => {
+        // Toggle the 'active' class to open/close the menu
+        navLinks.classList.toggle('active');
+      });
+
+      // --- NEW: This part handles clicking outside the menu ---
+      document.addEventListener('click', (event) => {
+        // Check if the menu is open AND if the click was NOT on the menu itself
+        // AND if the click was NOT on the hamburger toggle button.
+        const isClickInsideMenu = navLinks.contains(event.target);
+        const isClickOnToggle = menuToggle.contains(event.target);
+
+        if (navLinks.classList.contains('active') && !isClickInsideMenu && !isClickOnToggle) {
+          // If all conditions are true, close the menu
+          navLinks.classList.remove('active');
+        }
+      });
+    }
+  });
+  </script>
+    <footer>
+      <hr>
+      <p>&copy; Designed and Implemented by students of class 9:</p>
+      <ul style="list-style-type:none;" >
+        <li>Shourya Kumar</li>
+        <li>Syed Tamim Alvi</li>
+        <li>Harsh Mishra</li>
+        <li>Shohana Parvin</li>
+        <li>Indrakshi Chakrabarti</li>
+      </ul>
+      <p>Under the guidance of Mr. Soumik Chatterjee</p>
+      <div class="footer-images">
+        <!-- <img src="SP logo[1].png" alt="Memory 1"> -->
+        <img src="download.png" alt="Twitter">
+        <!-- <img src="EDUDIGM LOGO_HIGH_RESOLUTION[1].png" alt="Memory 3"> -->
+      </div>
+      <hr>
+      <p>&copy; 2025 Smart Bus Ticket System. All rights reserved.</p>
+        </footer>
+</body>
+</html>

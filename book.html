@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Book Ticket</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    select, input, button { margin: 8px 0; padding: 8px; width: 100%; max-width: 400px; }
+  </style>
+   <link rel="stylesheet" href="style.css">
+   <link rel="icon" type="image/png" href="download.png" />
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <h1>Bus Ticket System</h1>
+     
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="register.html">Register</a>
+        <a href="wallet.html">Wallet</a>
+        <a href="book.html">Book Ticket</a>
+        <a href="admin.html">Admin Panel</a>
+        <a href="dashboard.html">My Dashboard</a>
+      </div>
+      <span class="menu-toggle" id="menu-toggle">☰</span>
+    </nav>
+    <center>
+      <div class="container">
+  
+  <h2>Book Ticket</h2>
+  <div class="inputs-box">
+  <label for="email">Email:</label>
+  <center>
+  <input type="email" id="email" placeholder="Enter your registered email" required />
+  </center>
+
+  <label for="source">Source:</label>
+  <center>
+  <select id="source">
+    <option value="">Select Source</option>
+    <option value="A">Stop A</option>
+    <option value="B">Stop B</option>
+    <option value="C">Stop C</option>
+    <option value="D">Stop D</option>
+    <option value="E">Stop E</option>
+  </select>
+
+</center>
+
+  <label for="destination">Destination:</label>
+  <center>
+  <select id="destination">
+    <option value="">Select Destination</option>
+    <option value="A">Stop A</option>
+    <option value="B">Stop B</option>
+    <option value="C">Stop C</option>
+    <option value="D">Stop D</option>
+    <option value="E">Stop E</option>
+  </select>
+  </center>
+
+</div>
+
+
+  <p id="fareDisplay">Fare: ₹0</p>
+
+  <button onclick="bookTicket()">Book Ticket</button>
+  </div>
+  </center>
+
+  <script>
+    const stopOrder = ['A', 'B', 'C', 'D', 'E'];
+    const pricePerStop = 10;
+
+    const sourceEl = document.getElementById('source');
+    const destinationEl = document.getElementById('destination');
+    const fareDisplay = document.getElementById('fareDisplay');
+    let fare = 0;
+
+    function calculateFare() {
+      const source = sourceEl.value;
+      const destination = destinationEl.value;
+
+      if (source && destination && source !== destination) {
+        const distance = Math.abs(stopOrder.indexOf(source) - stopOrder.indexOf(destination));
+        fare = distance * pricePerStop;
+        fareDisplay.innerText = `Fare: ₹${fare}`;
+      } else {
+        fareDisplay.innerText = 'Fare: ₹0';
+        fare = 0;
+      }
+    }
+
+    sourceEl.addEventListener('change', calculateFare);
+    destinationEl.addEventListener('change', calculateFare);
+
+    async function bookTicket() {
+      const email = document.getElementById('email').value;
+      const source = sourceEl.value;
+      const destination = destinationEl.value;
+
+      if (!email || !source || !destination || source === destination) {
+        alert("Please fill in all fields and ensure source ≠ destination.");
+        return;
+      }
+
+      const response = await fetch('http://192.168.137.63:3000/ticket/book', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, source, destination })
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        alert(`Ticket booked! ₹${result.fare} deducted. Remaining Wallet: ₹${result.wallet}`);
+      } else {
+        alert(`Error: ${result.error}`);
+      }
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    if (menuToggle && navLinks) {
+      // --- This part handles the hamburger click ---
+      menuToggle.addEventListener('click', () => {
+        // Toggle the 'active' class to open/close the menu
+        navLinks.classList.toggle('active');
+      });
+
+      // --- NEW: This part handles clicking outside the menu ---
+      document.addEventListener('click', (event) => {
+        // Check if the menu is open AND if the click was NOT on the menu itself
+        // AND if the click was NOT on the hamburger toggle button.
+        const isClickInsideMenu = navLinks.contains(event.target);
+        const isClickOnToggle = menuToggle.contains(event.target);
+
+        if (navLinks.classList.contains('active') && !isClickInsideMenu && !isClickOnToggle) {
+          // If all conditions are true, close the menu
+          navLinks.classList.remove('active');
+        }
+      });
+    }
+  });
+  </script>
+
+<footer>
+  <hr>
+  <p>&copy; Designed and Implemented by students of class 9:</p>
+  <ul style="list-style-type:none;" >
+    <li>Shourya Kumar</li>
+    <li>Syed Tamim Alvi</li>
+    <li>Harsh Mishra</li>
+    <li>Shohana Parvin</li>
+    <li>Indrakshi Chakrabarti</li>
+  </ul>
+  <p>Under the guidance of Mr. Soumik Chatterjee</p>
+  <div class="footer-images">
+    <!-- <img src="SP logo[1].png" alt="Memory 1"> -->
+    <img src="download.png" alt="Twitter">
+    <!-- <img src="EDUDIGM LOGO_HIGH_RESOLUTION[1].png" alt="Memory 3"> -->
+  </div>
+  <hr>
+  <p>&copy; 2025 Smart Bus Ticket System. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bus Ticket Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Book Ticket</h2>
+  <form id="bookForm">
+    <label>RFID UID:</label>
+    <input type="text" id="uid" required /><br/>
+
+    <label>Source Stop:</label>
+    <select id="source" required>
+      <option value="">Select</option>
+      <option value="A">Stop A</option>
+      <option value="B">Stop B</option>
+      <option value="C">Stop C</option>
+      <option value="D">Stop D</option>
+      <option value="E">Stop E</option>
+    </select><br/>
+
+    <label>Destination Stop:</label>
+    <select id="destination" required>
+      <option value="">Select</option>
+      <option value="A">Stop A</option>
+      <option value="B">Stop B</option>
+      <option value="C">Stop C</option>
+      <option value="D">Stop D</option>
+      <option value="E">Stop E</option>
+    </select><br/>
+
+    <p id="fareDisplay">Fare: ₹0</p>
+
+    <button type="submit">Book Ticket</button>
+  </form>
+
+  <script>
+    const farePerStop = 10;
+    const stops = ["A", "B", "C", "D", "E"];
+
+    const source = document.getElementById("source");
+    const destination = document.getElementById("destination");
+    const fareDisplay = document.getElementById("fareDisplay");
+
+    function calculateFare() {
+      const src = source.value;
+      const dest = destination.value;
+      if (src && dest && src !== dest) {
+        const fare = Math.abs(stops.indexOf(src) - stops.indexOf(dest)) * farePerStop;
+        fareDisplay.textContent = `Fare: ₹${fare}`;
+        return fare;
+      } else {
+        fareDisplay.textContent = "Fare: ₹0";
+        return 0;
+      }
+    }
+
+    source.addEventListener("change", calculateFare);
+    destination.addEventListener("change", calculateFare);
+
+    document.getElementById("bookForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const uid = document.getElementById("uid").value;
+      const src = source.value;
+      const dest = destination.value;
+
+      if (src === dest) {
+        alert("Source and destination cannot be the same.");
+        return;
+      }
+
+      const response = await fetch("/book", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ uid, source: src, destination: dest }),
+      });
+
+      const result = await response.json();
+      alert(result.message || "Ticket booked.");
+    });
+  </script>
+</body>
+</html> -->

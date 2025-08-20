@@ -1,0 +1,163 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Admin Dashboard</h2>
+    <button onclick="loadUsers()">View Users</button>
+    <button onclick="loadTickets()">View Tickets</button>
+
+    <div id="output"></div>
+  </div>
+
+  <script>
+    async function loadUsers() {
+      const res = await fetch('http://localhost:3000/users');
+      const users = await res.json();
+
+      let html = "<h3>Registered Users</h3><table><tr><th>Name</th><th>Email</th><th>Card UID</th><th>Wallet</th></tr>";
+      users.forEach(u => {
+        html += `<tr><td>${u.name}</td><td>${u.email}</td><td>${u.cardUID}</td><td>${u.walletBalance}</td></tr>`;
+      });
+      html += "</table>";
+      document.getElementById("output").innerHTML = html;
+    }
+
+    async function loadTickets() {
+      const res = await fetch('http://localhost:3000/tickets');
+      const tickets = await res.json();
+
+      let html = "<h3>All Tickets</h3><table><tr><th>Card UID</th><th>From</th><th>To</th><th>Fare</th><th>Status</th><th>Time</th></tr>";
+      tickets.forEach(t => {
+        html += `<tr><td>${t.cardUID}</td><td>${t.source}</td><td>${t.destination}</td><td>${t.fare}</td><td>${t.status}</td><td>${new Date(t.timestamp).toLocaleString()}</td></tr>`;
+      });
+      html += "</table>";
+      document.getElementById("output").innerHTML = html;
+    }
+  </script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="download.png" />
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <h1>Bus Ticket System</h1>
+     
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="register.html">Register</a>
+        <a href="wallet.html">Wallet</a>
+        <a href="book.html">Book Ticket</a>
+        <a href="admin.html">Admin Panel</a>
+        <a href="dashboard.html">My Dashboard</a>
+      </div>
+      <span class="menu-toggle" id="menu-toggle">☰</span>
+    </nav>
+  
+  <h2>Admin Panel - All Users</h2>
+  <table id="userTable">
+    <thead>
+      <tr>
+        <th>UID</th>
+        <th>Wallet (₹)</th>
+        <th>Current Ticket</th>
+        <th>Booked At</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+
+  <script>
+    async function loadUsers() {
+      const res = await fetch("http://192.168.137.63:3000/admin/bookings");
+      const users = await res.json();
+
+      const tbody = document.querySelector("#userTable tbody");
+      tbody.innerHTML = "";
+
+      users.forEach(user => {
+        const row = document.createElement("tr");
+
+        const currentTicket = user.currentTicket
+          ? `${user.currentTicket.source} → ${user.currentTicket.destination}`
+          : "-";
+
+        const bookedAt = user.ticketBookedAt
+          ? new Date(user.ticketBookedAt).toLocaleString()
+          : "-";
+
+        row.innerHTML = `
+          <td>${user.cardUID}</td>
+          <td>${user.wallet}</td>
+          <td>${currentTicket}</td>
+          <td>${bookedAt}</td>
+        `;
+
+        tbody.appendChild(row);
+      });
+    }
+
+    loadUsers();
+    setInterval(loadUsers, 10000); // refresh every 10 sec
+
+    document.addEventListener('DOMContentLoaded', () => {
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    if (menuToggle && navLinks) {
+      // --- This part handles the hamburger click ---
+      menuToggle.addEventListener('click', () => {
+        // Toggle the 'active' class to open/close the menu
+        navLinks.classList.toggle('active');
+      });
+
+      // --- NEW: This part handles clicking outside the menu ---
+      document.addEventListener('click', (event) => {
+        // Check if the menu is open AND if the click was NOT on the menu itself
+        // AND if the click was NOT on the hamburger toggle button.
+        const isClickInsideMenu = navLinks.contains(event.target);
+        const isClickOnToggle = menuToggle.contains(event.target);
+
+        if (navLinks.classList.contains('active') && !isClickInsideMenu && !isClickOnToggle) {
+          // If all conditions are true, close the menu
+          navLinks.classList.remove('active');
+        }
+      });
+    }
+  });
+  </script>
+    <footer>
+      <hr>
+      <p>&copy; Designed and Implemented by students of class 9:</p>
+      <ul style="list-style-type:none;" >
+        <li>Shourya Kumar</li>
+        <li>Syed Tamim Alvi</li>
+        <li>Harsh Mishra</li>
+        <li>Shohana Parvin</li>
+        <li>Indrakshi Chakrabarti</li>
+      </ul>
+      <p>Under the guidance of Mr. Soumik Chatterjee</p>
+      <div class="footer-images">
+        <!-- <img src="SP logo[1].png" alt="Memory 1"> -->
+        <img src="download.png" alt="Twitter">
+        <!-- <img src="EDUDIGM LOGO_HIGH_RESOLUTION[1].png" alt="Memory 3"> -->
+      </div>
+      <hr>
+      <p>&copy; 2025 Smart Bus Ticket System. All rights reserved.</p>
+        </footer>
+</body>
+</html>

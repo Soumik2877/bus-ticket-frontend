@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bus Ticket Booking - Home </title>
+  <link rel="icon" type="image/png" href="download.png" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <h1>Bus Ticket System</h1>
+   
+    <div class="nav-links" id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="register.html">Register</a>
+      <a href="wallet.html">Wallet</a>
+      <a href="book.html">Book Ticket</a>
+      <a href="admin.html">Admin Panel</a>
+      <a href="dashboard.html">My Dashboard</a>
+    </div>
+    <span class="menu-toggle" id="menu-toggle">☰</span>
+  </nav>
+
+  <!-- Home Screen -->
+  <div class="container" style="text-align:center;">
+    <h2>Welcome to the Smart Bus Ticket System</h2>
+    <p style="margin-bottom:20px;">Book your bus tickets, manage your wallet, and track bookings — all in one place.</p>
+
+    <button onclick="location.href='register.html'">Register Now</button>
+    <button onclick="location.href='book.html'">Book a Ticket</button>
+    <button onclick="location.href='wallet.html'">Add Wallet Balance</button>
+    <button onclick="location.href='admin.html'">Admin Panel</button>
+    <button onclick="location.href='dashboard.html'">My Dashboard</button>
+  </div>
+
+    <footer>
+  <hr>
+  <p>&copy; Designed and Implemented by students of class 9:</p>
+  <ul style="list-style-type:none;" >
+    <li>Shourya Kumar</li>
+    <li>Syed Tamim Alvi</li>
+    <li>Harsh Mishra</li>
+    <li>Shohana Parvin</li>
+    <li>Indrakshi Chakrabarti</li>
+  </ul>
+  <p>Under the guidance of Mr. Soumik Chatterjee</p>
+  <div class="footer-images">
+    <!-- <img src="SP logo[1].png" alt="Memory 1"> -->
+    <img src="download.png" alt="Twitter">
+    <!-- <img src="EDUDIGM LOGO_HIGH_RESOLUTION[1].png" alt="Memory 3"> -->
+  </div>
+  <hr>
+  <p>&copy; 2025 Smart Bus Ticket System. All rights reserved.</p>
+    </footer>
+
+
+  <script>
+   
+    document.addEventListener('DOMContentLoaded', () => {
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    if (menuToggle && navLinks) {
+      // --- This part handles the hamburger click ---
+      menuToggle.addEventListener('click', () => {
+        // Toggle the 'active' class to open/close the menu
+        navLinks.classList.toggle('active');
+      });
+
+      // --- NEW: This part handles clicking outside the menu ---
+      document.addEventListener('click', (event) => {
+        // Check if the menu is open AND if the click was NOT on the menu itself
+        // AND if the click was NOT on the hamburger toggle button.
+        const isClickInsideMenu = navLinks.contains(event.target);
+        const isClickOnToggle = menuToggle.contains(event.target);
+
+        if (navLinks.classList.contains('active') && !isClickInsideMenu && !isClickOnToggle) {
+          // If all conditions are true, close the menu
+          navLinks.classList.remove('active');
+        }
+      });
+    }
+  });
+  </script>
+</body>
+</html>

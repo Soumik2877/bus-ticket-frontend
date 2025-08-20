@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Balance</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="download.png" />
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <h1>Bus Ticket System</h1>
+     
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="register.html">Register</a>
+        <a href="wallet.html">Wallet</a>
+        <a href="book.html">Book Ticket</a>
+        <a href="admin.html">Admin Panel</a>
+        <a href="dashboard.html">My Dashboard</a>
+      </div>
+      <span class="menu-toggle" id="menu-toggle">☰</span>
+    </nav>
+  
+  <div class="container">
+    <h2>Wallet Top-up</h2>
+    <input type="text" id="cardUID" placeholder="RFID Card UID">
+    <input type="number" id="amount" placeholder="Amount to Add">
+    <button class="button1" onclick="addBalance()">Add Balance</button>
+  </div>
+    
+
+  <script>
+    async function addBalance() {
+      const cardUID = document.getElementById('cardUID').value;
+      const amount = parseInt(document.getElementById('amount').value);
+
+      const res = await fetch('http://localhost:3000/wallet/add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cardUID, amount })
+      });
+
+      const data = await res.json();
+      alert(data.message || data.error);
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    if (menuToggle && navLinks) {
+      // --- This part handles the hamburger click ---
+      menuToggle.addEventListener('click', () => {
+        // Toggle the 'active' class to open/close the menu
+        navLinks.classList.toggle('active');
+      });
+
+      // --- NEW: This part handles clicking outside the menu ---
+      document.addEventListener('click', (event) => {
+        // Check if the menu is open AND if the click was NOT on the menu itself
+        // AND if the click was NOT on the hamburger toggle button.
+        const isClickInsideMenu = navLinks.contains(event.target);
+        const isClickOnToggle = menuToggle.contains(event.target);
+
+        if (navLinks.classList.contains('active') && !isClickInsideMenu && !isClickOnToggle) {
+          // If all conditions are true, close the menu
+          navLinks.classList.remove('active');
+        }
+      });
+    }
+  });
+  </script>
+  <footer>
+    <hr>
+    <p>&copy; Designed and Implemented by students of class 9:</p>
+    <ul style="list-style-type:none;" >
+      <li>Shourya Kumar</li>
+      <li>Syed Tamim Alvi</li>
+      <li>Harsh Mishra</li>
+      <li>Shohana Parvin</li>
+      <li>Indrakshi Chakrabarti</li>
+    </ul>
+    <p>Under the guidance of Mr. Soumik Chatterjee</p>
+    <div class="footer-images">
+      <!-- <img src="SP logo[1].png" alt="Memory 1"> -->
+      <img src="download.png" alt="Twitter">
+      <!-- <img src="EDUDIGM LOGO_HIGH_RESOLUTION[1].png" alt="Memory 3"> -->
+    </div>
+    <hr>
+    <p>&copy; 2025 Smart Bus Ticket System. All rights reserved. (C)</p>
+      </footer>
+  
+</body>
+</html>

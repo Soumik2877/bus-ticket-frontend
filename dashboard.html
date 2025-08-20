@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="download.png" />
+    <title>My Dashboard</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; justify-content: center; align-items: center; height: 100vh; background-color: #f0f2f5; margin: 0; }
+        .card { background-color: white; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); padding: 30px; width: 400px; margin: auto; }
+        .card h1 { text-align: center; color: #333; margin-bottom: 20px; }
+        .detail { margin-bottom: 20px; }
+        .detail strong { color: #555; display: block; margin-bottom: 5px; }
+        .detail span { color: #111; font-size: 1.1em; word-wrap: break-word; }
+        .form-group { margin-bottom: 0px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600;     margin-top: 20px; }
+        .form-group input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .form-group button { width: 100%; padding: 12px; background-color: #007bff; color: white; border: none; border-radius: 4px; font-size: 1em; cursor: pointer; }
+        .form-group button:hover { background-color: #0056b3; }
+        .error { text-align: center; color: #d93025; margin-top: 15px; }
+        @media (max-width: 600px) {
+      body {
+        /* Remove centering to allow content to flow from the top */
+        align-items: flex-start;
+      }
+      .card {
+        padding: 20px; /* Reduce padding slightly on smaller screens */
+        width: 380px;
+    }
+      }
+      .detail span {
+        font-size: 1em; /* Adjust font size for mobile */
+      }
+    
+      </style>
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Bus Ticket System</h1>
+       
+        <div class="nav-links" id="nav-links">
+          <a href="index.html">Home</a>
+          <a href="register.html">Register</a>
+          <a href="wallet.html">Wallet</a>
+          <a href="book.html">Book Ticket</a>
+          <a href="admin.html">Admin Panel</a>
+          <a href="dashboard.html">My Dashboard</a>
+        </div>
+        <span class="menu-toggle" id="menu-toggle">☰</span>
+      </nav>
+
+      <div class="card" id="email-form-view">
+        <h1>Find Account Details</h1>
+        <form id="email-form">
+          <div class="form-group">
+            <label for="email">Enter your Email Address:</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <button type="submit">Get Details</button>
+          </div>
+        </form>
+        <p id="form-error" class="error" style="display: none;"></p>
+      </div>
+    
+      <div class="card" id="account-details-view" style="display: none;">
+        <h1>Account Details</h1>
+        <div class="detail"><strong>Name:</strong> <span id="user-name"></span></div>
+        <div class="detail"><strong>Email:</strong> <span id="user-email"></span></div>
+        <div class="detail"><strong>Card UID:</strong> <span id="user-cardUID"></span></div>
+        <div class="detail"><strong>Wallet Balance:</strong> <span id="user-wallet"></span></div>
+      </div>
+    
+    
+    <script>
+    
+      document.addEventListener('DOMContentLoaded', () => {
+        // Get references to our different views and form elements
+        const emailForm = document.getElementById('email-form');
+        const formView = document.getElementById('email-form-view');
+        const detailsView = document.getElementById('account-details-view');
+        const formError = document.getElementById('form-error');
+        
+        // Add an event listener for when the form is submitted
+        emailForm.addEventListener('submit', async (event) => {
+          event.preventDefault(); // Prevent the page from reloading
+          
+          const email = document.getElementById('email').value;
+          if (!email) {
+            formError.textContent = 'Please enter an email address.';
+            formError.style.display = 'block';
+            return;
+          }
+          
+          // Clear previous errors
+          formError.style.display = 'none';
+    
+          try {
+            // Fetch user data from our new API endpoint using the provided email
+            const response = await fetch(`http://192.168.137.63:3000/dashboard/mydashboard?email=${encodeURIComponent(email)}`);
+            const data = await response.json();
+    
+            if (!response.ok) {
+              // Handle errors from the server (like 404 Not Found)
+              throw new Error(data.message);
+            }
+            
+            // --- Success! ---
+            // Populate the details view with the fetched data
+            document.getElementById('user-name').textContent = data.name;
+            document.getElementById('user-email').textContent = data.email;
+            document.getElementById('user-cardUID').textContent = data.cardUID;
+            document.getElementById('user-wallet').textContent = `₹ ${data.wallet}`;
+    
+            // Hide the form and show the details
+            formView.style.display = 'none';
+            detailsView.style.display = 'block';
+    
+          } catch (error) {
+            console.error('Failed to load account details:', error);
+            formError.textContent = `Error: ${error.message}`;
+            formError.style.display = 'block';
+          }
+        });
+      });
+
+
+    document.addEventListener('DOMContentLoaded', () => {
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    if (menuToggle && navLinks) {
+      // --- This part handles the hamburger click ---
+      menuToggle.addEventListener('click', () => {
+        // Toggle the 'active' class to open/close the menu
+        navLinks.classList.toggle('active');
+      });
+
+      // --- NEW: This part handles clicking outside the menu ---
+      document.addEventListener('click', (event) => {
+        // Check if the menu is open AND if the click was NOT on the menu itself
+        // AND if the click was NOT on the hamburger toggle button.
+        const isClickInsideMenu = navLinks.contains(event.target);
+        const isClickOnToggle = menuToggle.contains(event.target);
+
+        if (navLinks.classList.contains('active') && !isClickInsideMenu && !isClickOnToggle) {
+          // If all conditions are true, close the menu
+          navLinks.classList.remove('active');
+        }
+      });
+    }
+  });
+    </script>
+    <footer>
+      <hr>
+      <p>&copy; Designed and Implemented by students of class 9:</p>
+      <ul style="list-style-type:none;" >
+        <li>Shourya Kumar</li>
+        <li>Syed Tamim Alvi</li>
+        <li>Harsh Mishra</li>
+        <li>Shohana Parvin</li>
+        <li>Indrakshi Chakrabarti</li>
+      </ul>
+      <p>Under the guidance of Mr. Soumik Chatterjee</p>
+      <div class="footer-images">
+        <!-- <img src="SP logo[1].png" alt="Memory 1"> -->
+        <img src="download.png" alt="Twitter">
+        <!-- <img src="EDUDIGM LOGO_HIGH_RESOLUTION[1].png" alt="Memory 3"> -->
+      </div>
+      <hr>
+      <p>&copy; 2025 Smart Bus Ticket System. All rights reserved.</p>
+        </footer>
+    
+</body>
+</html>
