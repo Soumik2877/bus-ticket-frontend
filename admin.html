@@ -83,7 +83,8 @@
 
   <script>
     async function loadUsers() {
-      const res = await fetch("http://192.168.137.63:3000/admin/bookings");
+      //const res = await fetch("http://192.168.137.63:3000/admin/bookings");
+      const res = await fetch("https://bus-ticket-tizg.onrender.com/admin/bookings");
       const users = await res.json();
 
       const tbody = document.querySelector("#userTable tbody");

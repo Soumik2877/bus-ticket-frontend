@@ -33,11 +33,11 @@
 
   <script>
     async function register() {
-      const name = document.getElementById('name').value;
-      const email = document.getElementById('email').value;
-      const cardUID = document.getElementById('address').value;
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const address = document.getElementById("address").value;
 
-      const res = await fetch('http://192.168.137.63:3000/register', {
+      const res = await fetch('https://bus-ticket-tizg.onrender.com/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, address })
@@ -45,8 +45,7 @@
 
       const data = await res.json();
       alert(data.message || data.error);
-    }
-    const msgDiv = document.getElementById("message");
+      const msgDiv = document.getElementById("message");
         if (res.ok) {
           msgDiv.style.color = "green";
           msgDiv.innerHTML = data.message;
@@ -54,6 +53,8 @@
           msgDiv.style.color = "red";
           msgDiv.innerHTML = data.message || "Registration failed.";
         }
+    }
+    
 
     document.addEventListener('DOMContentLoaded', () => {
     const menuToggle = document.getElementById('menu-toggle');

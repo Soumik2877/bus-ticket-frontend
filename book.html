@@ -106,7 +106,7 @@
         return;
       }
 
-      const response = await fetch('http://192.168.137.63:3000/ticket/book', {
+      const response = await fetch('https://bus-ticket-tizg.onrender.com/ticket/book', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, source, destination })

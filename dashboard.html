@@ -98,7 +98,7 @@
     
           try {
             // Fetch user data from our new API endpoint using the provided email
-            const response = await fetch(`http://192.168.137.63:3000/dashboard/mydashboard?email=${encodeURIComponent(email)}`);
+            const response = await fetch(`https://bus-ticket-tizg.onrender.com/dashboard/mydashboard?email=${encodeURIComponent(email)}`);
             const data = await response.json();
     
             if (!response.ok) {

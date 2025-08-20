@@ -35,7 +35,7 @@
       const cardUID = document.getElementById('cardUID').value;
       const amount = parseInt(document.getElementById('amount').value);
 
-      const res = await fetch('http://localhost:3000/wallet/add', {
+      const res = await fetch('https://bus-ticket-tizg.onrender.com/wallet/add', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ cardUID, amount })
